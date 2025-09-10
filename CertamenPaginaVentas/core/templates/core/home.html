@@ -1,0 +1,128 @@
+{% extends "core/base.html" %}
+{% block title %}Inicio{% endblock %}
+
+{% block banner %}
+<section class="border-bottom">
+  <div id="heroCarousel" class="carousel slide" data-bs-ride="carousel">
+    <div class="carousel-indicators">
+      <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active"></button>
+      <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1"></button>
+      <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2"></button>
+    </div>
+
+    <div class="carousel-inner">
+      <!-- Slide 1 -->
+      <div class="carousel-item active">
+        <img src="https://www.acerstore.cl/cdn/shop/files/6_ANV15-52-73S9.png?v=1757095493&width=533" class="d-block w-100"
+             alt="Notebook gamer" style="max-height:480px;object-fit:cover;">
+        <div class="carousel-caption text-start">
+          <h1 class="fw-bold">Ofertas en Notebooks Gamers</h1>
+          <p>Compra tu notebook gamer más barata que en el retail 🚀</p>
+          <a href="#ofertas" class="btn btn-primary btn-lg">Ver ofertas</a>
+        </div>
+      </div>
+
+      <!-- Slide 2 -->
+      <div class="carousel-item">
+        <img src="https://cdn.shopify.com/s/files/1/0012/4957/4961/files/Redragon_H848_Bluetooth_Wireless_Gaming_Headset_with_7.1_surround_sound_5.jpg?v=1678185121" class="d-block w-100"
+             alt="Accesorios gaming" style="max-height:480px;object-fit:cover;">
+        <div class="carousel-caption">
+          <h1>Audífonos y periféricos</h1>
+          <p>Encuentra tu setup ideal</p>
+        </div>
+      </div>
+
+      <!-- Slide 3 -->
+      <div class="carousel-item">
+        <img src="https://pbs.twimg.com/media/FpKeqMoWcAAkWbH.jpg" class="d-block w-100"
+             alt="Componentes" style="max-height:480px;object-fit:cover;">
+        <div class="carousel-caption text-end">
+          <h1>Componentes con descuento</h1>
+          <p>Mejora tu PC hoy</p>
+        </div>
+      </div>
+    </div>
+
+    <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+      <span class="carousel-control-prev-icon"></span>
+      <span class="visually-hidden">Anterior</span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+      <span class="carousel-control-next-icon"></span>
+      <span class="visually-hidden">Siguiente</span>
+    </button>
+  </div>
+</section>
+{% endblock %}
+
+{% block content %}
+
+<!-- CATEGORÍAS -->
+<section class="container my-5">
+  <h2 class="mb-4">Categorías</h2>
+  <div class="row row-cols-2 row-cols-sm-3 row-cols-lg-5 g-4 text-center cat">
+    <div class="col">
+      <a href="{% url 'audifonos' %}">
+        <div class="cat-bubble">
+          <img src="https://clsonyb2c.vtexassets.com/arquivos/ids/465984-800-800?v=638747999320400000&width=800&height=800&aspect=true" alt="Audífonos">
+        </div>
+        <div class="cat-title">Audífonos</div>
+      </a>
+    </div>
+    <div class="col">
+      <a href="{% url 'componentes' %}">
+        <div class="cat-bubble">
+          <img src="https://sipoonline.cl/wp-content/uploads/2022/01/Pc-Gamer-Taurus-3.10-Intel-Core-i3-10100F-SSD-500GB-HDD-1TB-RAM-16gb-RADEON-R9-370-4GB-GDDR5-1.png" alt="Componentes">
+        </div>
+        <div class="cat-title">Componentes</div>
+      </a>
+    </div>
+    <div class="col">
+      <a href="{% url 'monitores' %}">
+        <div class="cat-bubble">
+          <img src="https://cdnx.jumpseller.com/compuelite/image/49783379/thumb/240/240?1718383902" alt="Monitores">
+        </div>
+        <div class="cat-title">Monitores</div>
+      </a>
+    </div>
+    <div class="col">
+      <a href="{% url 'consolas' %}">
+        <div class="cat-bubble">
+          <img src="https://smartstore.vtexassets.com/arquivos/ids/157931-800-auto?v=638514684456500000&width=800&height=auto&aspect=true" alt="Consolas">
+        </div>
+        <div class="cat-title">Consolas</div>
+      </a>
+    </div>
+    <div class="col">
+      <a href="{% url 'Perifericos' %}">
+        <div class="cat-bubble">
+          <img src="https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcR3zrjJqzkXv48oQ_BMM0ObW_4jvYkpcMEjW9wV-rnzvYD50ymHhyor_lu3OXEOeC5lc4ylYd6t2u-pYckeHgyAuHiTKN_TTMGPeI_DzijHGXCWxBl2KT56Hg" alt="Consolas">
+        </div>
+        <div class="cat-title">Perifericos</div>
+      </a>
+    </div>
+</section>
+
+<!-- OFERTAS (cards pequeñas) -->
+<section id="ofertas" class="my-5">
+  <h2 class="mb-4">🔥 Notebooks en descuento</h2>
+  <div class="row row-cols-2 row-cols-md-3 row-cols-lg-4 row-cols-xl-6 g-3">
+    {% for p in offers %}
+      <div class="col">
+        <div class="card h-100 shadow-sm">
+          <img src="{{ p.img }}" class="card-img-top" alt="{{ p.name }}">
+          <div class="card-body p-2">
+            <div class="small text-truncate fw-semibold" title="{{ p.name }}">{{ p.name }}</div>
+            <div class="small text-muted"><del>{{ p.old_price }}</del></div>
+            <div class="fw-bold text-danger">{{ p.price }}</div>
+            <a href="{% url 'checkout' %}" class="btn btn-sm btn-primary w-100 mt-2">Pagar</a>
+          </div>
+        </div>
+      </div>
+    {% empty %}
+      <p class="text-muted">Sin ofertas por ahora.</p>
+    {% endfor %}
+  </div>
+</section>
+
+{% endblock %}

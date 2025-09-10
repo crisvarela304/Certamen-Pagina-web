@@ -1,0 +1,27 @@
+{% extends "core/base.html" %}
+{% block title %}Preguntas Frecuentes{% endblock %}
+{% block banner %}
+<section class="bg-light py-4 text-center">
+  <h1>Preguntas Frecuentes</h1>
+</section>
+{% endblock %}
+{% block content %}
+<div class="accordion" id="faq">
+  <div class="accordion-item">
+    <h2 class="accordion-header">
+      <button class="accordion-button" data-bs-toggle="collapse" data-bs-target="#p1">¿Hacen envíos?</button>
+    </h2>
+    <div id="p1" class="accordion-collapse collapse show">
+      <div class="accordion-body">Sí, a todo el país.</div>
+    </div>
+  </div>
+  <div class="accordion-item">
+    <h2 class="accordion-header">
+      <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#p2">¿Garantía?</button>
+    </h2>
+    <div id="p2" class="accordion-collapse collapse">
+      <div class="accordion-body">Garantía legal de 6 meses.</div>
+    </div>
+  </div>
+</div>
+{% endblock %}

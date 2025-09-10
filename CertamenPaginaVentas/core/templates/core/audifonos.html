@@ -1,0 +1,25 @@
+{% extends "core/base.html" %}
+{% block title %}Audífonos{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+  <h2 class="mb-4">Audífonos</h2>
+
+  <div class="row product-grid row-cols-2 row-cols-md-4 row-cols-lg-6 row-cols-xl-8 g-2">
+    {% for p in items %}
+    <div class="col">
+      <div class="card product-card h-100 text-center shadow-sm">
+        <img src="{{ p.img }}" alt="{{ p.name }}" class="card-img-top">
+        <div class="card-body">
+          <div class="title text-truncate fw-semibold" title="{{ p.name }}">{{ p.name }}</div>
+          {% if p.old_price %}<div class="old text-muted"><del>{{ p.old_price }}</del></div>{% endif %}
+          <div class="price text-danger fw-bold">{{ p.price }}</div>
+          <a href="{% url 'checkout' %}" class="btn btn-outline-primary btn-sm w-100 mt-1">Pagar</a>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}
+
